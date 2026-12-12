@@ -1,0 +1,8 @@
+{
+  "ExtensionAttribute": true,
+  "IsExternalInit": true,
+  "IsReadOnlyAttribute": true,
+  "NullableAttribute": true,
+  "NullableContextAttribute": true,
+  "RefSafetyRulesAttribute": true
+}
