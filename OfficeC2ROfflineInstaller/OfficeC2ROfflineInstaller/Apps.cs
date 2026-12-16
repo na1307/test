@@ -1,4 +1,7 @@
-﻿namespace OfficeC2ROfflineInstaller;
+﻿using OfficeC2ROfflineInstaller.Resources;
+using System.Collections.ObjectModel;
+
+namespace OfficeC2ROfflineInstaller;
 
 [Bluehill.EnumExtensions]
 [Flags]
@@ -19,12 +22,17 @@ internal enum Apps {
     SharePointDesigner = 1 << 12
 }
 
-internal static class AppsName {
+internal static class OfficeApps {
+    public static readonly ReadOnlyCollection<Apps> Order = new([
+        Apps.Word, Apps.Excel, Apps.PowerPoint, Apps.OneNote, Apps.Outlook, Apps.Access, Apps.Publisher, Apps.Groove, Apps.Lync, Apps.Visio,
+        Apps.Project, Apps.InfoPath, Apps.SharePointDesigner
+    ]);
+
     public static string GetName(this Apps apps)
         => apps switch {
-            Apps.Groove => "비즈니스용 OneDrive",
-            Apps.Lync => "비즈니스용 Skype",
-            Apps.SharePointDesigner => "SharePoint Designer",
+            Apps.Groove => Strings.OneDriveForBusiness,
+            Apps.Lync => Strings.SkypeForBusiness,
+            Apps.SharePointDesigner => Strings.SharePointDesigner,
             _ => apps.ToStringFast()
         };
 }

@@ -1,0 +1,273 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="O365HomePremRetail_15" xml:space="preserve">
+    <value>Office 365</value>
+  </data>
+  <data name="O365HomePremRetail_16" xml:space="preserve">
+    <value>Microsoft 365</value>
+  </data>
+  <data name="O365BusinessRetail_15" xml:space="preserve">
+    <value>Office 365 Business</value>
+  </data>
+  <data name="O365BusinessRetail_16" xml:space="preserve">
+    <value>Microsoft 365 Apps for business</value>
+  </data>
+  <data name="O365ProPlusRetail_15" xml:space="preserve">
+    <value>Office 365 ProPlus</value>
+  </data>
+  <data name="O365ProPlusRetail_16" xml:space="preserve">
+    <value>Microsoft 365 Apps for enterprise</value>
+  </data>
+  <data name="HomeStudentRetail_15" xml:space="preserve">
+    <value>Office Home and Student 2013</value>
+  </data>
+  <data name="HomeStudentRetail_16" xml:space="preserve">
+    <value>Office Home and Student 2016</value>
+  </data>
+  <data name="HomeBusinessRetail_15" xml:space="preserve">
+    <value>Office Home and Business 2013</value>
+  </data>
+  <data name="HomeBusinessRetail_16" xml:space="preserve">
+    <value>Office Home and Business 2016</value>
+  </data>
+  <data name="StandardRetail_15" xml:space="preserve">
+    <value>Office Standard 2013</value>
+  </data>
+  <data name="StandardRetail_16" xml:space="preserve">
+    <value>Office Standard 2016</value>
+  </data>
+  <data name="ProfessionalRetail_15" xml:space="preserve">
+    <value>Office Professional 2013</value>
+  </data>
+  <data name="ProfessionalRetail_16" xml:space="preserve">
+    <value>Office Professional 2016</value>
+  </data>
+  <data name="ProPlusRetail_15" xml:space="preserve">
+    <value>Office Professional Plus 2013</value>
+  </data>
+  <data name="ProPlusRetail_16" xml:space="preserve">
+    <value>Office Professional Plus 2016</value>
+  </data>
+  <data name="MondoRetail_15" xml:space="preserve">
+    <value>Office Mondo 2013</value>
+  </data>
+  <data name="MondoRetail_16" xml:space="preserve">
+    <value>Office Mondo 2016</value>
+  </data>
+  <data name="HomeStudent2019Retail_16" xml:space="preserve">
+    <value>Office Home and Student 2019</value>
+  </data>
+  <data name="HomeBusiness2019Retail_16" xml:space="preserve">
+    <value>Office Home and Business 2019</value>
+  </data>
+  <data name="Standard2019Retail_16" xml:space="preserve">
+    <value>Office Standard 2019</value>
+  </data>
+  <data name="Professional2019Retail_16" xml:space="preserve">
+    <value>Office Professional 2019</value>
+  </data>
+  <data name="ProPlus2019Retail_16" xml:space="preserve">
+    <value>Office Professional Plus 2019</value>
+  </data>
+  <data name="HomeStudent2021Retail_16" xml:space="preserve">
+    <value>Office Home and Student 2021</value>
+  </data>
+  <data name="HomeBusiness2021Retail_16" xml:space="preserve">
+    <value>Office Home and Business 2021</value>
+  </data>
+  <data name="Standard2021Retail_16" xml:space="preserve">
+    <value>Office Standard 2021</value>
+  </data>
+  <data name="Professional2021Retail_16" xml:space="preserve">
+    <value>Office Professional 2021</value>
+  </data>
+  <data name="ProPlus2021Retail_16" xml:space="preserve">
+    <value>Office Professional Plus 2021</value>
+  </data>
+  <data name="Home2024Retail_16" xml:space="preserve">
+    <value>Office Home 2024</value>
+  </data>
+  <data name="HomeBusiness2024Retail_16" xml:space="preserve">
+    <value>Office Home and Business 2024</value>
+  </data>
+  <data name="ProPlus2024Retail_16" xml:space="preserve">
+    <value>Office Professional Plus 2024</value>
+  </data>
+  <data name="VisioStdRetail_15" xml:space="preserve">
+    <value>Visio Standard 2013</value>
+  </data>
+  <data name="VisioStdRetail_16" xml:space="preserve">
+    <value>Visio Standard 2016</value>
+  </data>
+  <data name="VisioProRetail_15" xml:space="preserve">
+    <value>Visio Professional 2013 or Visio Pro for Office 365</value>
+  </data>
+  <data name="VisioProRetail_16" xml:space="preserve">
+    <value>Visio Professional 2016 or Visio Plan 2</value>
+  </data>
+  <data name="VisioStd2019Retail_16" xml:space="preserve">
+    <value>Visio Standard 2019</value>
+  </data>
+  <data name="VisioPro2019Retail_16" xml:space="preserve">
+    <value>Visio Professional 2019</value>
+  </data>
+  <data name="VisioStd2021Retail_16" xml:space="preserve">
+    <value>Visio Standard 2021</value>
+  </data>
+  <data name="VisioPro2021Retail_16" xml:space="preserve">
+    <value>Visio Professional 2021</value>
+  </data>
+  <data name="VisioStd2024Retail_16" xml:space="preserve">
+    <value>Visio Standard 2024</value>
+  </data>
+  <data name="VisioPro2024Retail_16" xml:space="preserve">
+    <value>Visio Professional 2024</value>
+  </data>
+  <data name="ProjectStdRetail_15" xml:space="preserve">
+    <value>Project Standard 2013</value>
+  </data>
+  <data name="ProjectStdRetail_16" xml:space="preserve">
+    <value>Project Standard 2016</value>
+  </data>
+  <data name="ProjectProRetail_15" xml:space="preserve">
+    <value>Project Professional 2013 or Project Pro for Office 365</value>
+  </data>
+  <data name="ProjectProRetail_16" xml:space="preserve">
+    <value>Project Professional 2016 or Project Desktop Client</value>
+  </data>
+  <data name="ProjectStd2019Retail_16" xml:space="preserve">
+    <value>Project Standard 2019</value>
+  </data>
+  <data name="ProjectPro2019Retail_16" xml:space="preserve">
+    <value>Project Professional 2019</value>
+  </data>
+  <data name="ProjectStd2021Retail_16" xml:space="preserve">
+    <value>Project Standard 2021</value>
+  </data>
+  <data name="ProjectPro2021Retail_16" xml:space="preserve">
+    <value>Project Professional 2021</value>
+  </data>
+  <data name="ProjectStd2024Retail_16" xml:space="preserve">
+    <value>Project Standard 2024</value>
+  </data>
+  <data name="ProjectPro2024Retail_16" xml:space="preserve">
+    <value>Project Professional 2024</value>
+  </data>
+</root>

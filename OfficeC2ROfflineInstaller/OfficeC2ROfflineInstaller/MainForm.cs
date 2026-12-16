@@ -1,23 +1,20 @@
+using OfficeC2ROfflineInstaller.Resources;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Text;
+using System.Globalization;
+using System.Security;
 using System.Xml;
 
 namespace OfficeC2ROfflineInstaller;
 
 internal sealed partial class MainForm : Form {
-    private static readonly Apps[] OfficeAppOrder = [
-        Apps.Word, Apps.Excel, Apps.PowerPoint, Apps.OneNote, Apps.Outlook, Apps.Access, Apps.Publisher, Apps.Groove, Apps.Lync, Apps.Visio,
-        Apps.Project, Apps.InfoPath, Apps.SharePointDesigner
-    ];
-
     private readonly InstalledOffice installedOffice = InstalledOffice.Detect();
-    private int odtExitCode;
 
     public MainForm() {
         InitializeComponent();
 
-        label1.Text = $"설치 파일 버전: {Program.OfficeDataFullVersion}";
+        label3.AutoEllipsis = true;
+        label1.Text = string.Format(CultureInfo.CurrentCulture, Strings.SourceVersion, Program.OfficeDataFullVersion);
         var windows64 = IntPtr.Size == 8 || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("PROCESSOR_ARCHITEW6432"));
 
         if (!windows64) {
@@ -31,35 +28,35 @@ internal sealed partial class MainForm : Form {
         };
 
         if (windows64 && installedOffice.Detected) {
-            label3.Text = "이미 오피스가 설치되어 있습니다. 다른 비트를 설치하려면 설치된 오피스를 제거하세요.";
+            label3.Text = Strings.OfficeAlreadyInstalled;
             bitBox.Enabled = false;
         } else if (!windows64) {
-            label3.Text = "32비트 윈도우에는 32비트 오피스만 설치할 수 있습니다.";
+            label3.Text = Strings.Windows32BitOnly;
             bitBox.Enabled = false;
         }
 
         if (installedOffice.HasClickToRun16) {
-            if (Program.OfficeDataMajorVersion == 15) {
-                label3.Text = "설치 불가: 간편 실행 오피스 2016 이상이 설치되어 있으면 간편 실행 오피스 2013을 설치할 수 없습니다.";
+            if (Program.OfficeDataFullVersion.Major == 15) {
+                label3.Text = Strings.NewerClickToRunInstalled;
                 button1.Enabled = false;
             } else if (installedOffice.Office16Version?.CompareTo(Program.OfficeDataFullVersion) > 0) {
-                label3.Text = "설치 불가: 이 오피스 설치 파일의 버전이 현재 설치된 오피스 버전보다 낮습니다.";
+                label3.Text = Strings.OlderSourceVersion;
                 button1.Enabled = false;
             }
         }
 
         if (installedOffice.HasBitnessConflict) {
             bitBox.SelectedIndex = -1;
-            label3.Text = "설치 불가: 32비트와 64비트 오피스가 모두 감지되어 설치할 비트 수를 결정할 수 없습니다.";
+            label3.Text = Strings.ArchitectureConflict;
             button1.Enabled = false;
         }
 
-        if (Program.OfficeDataMajorVersion == 16) {
+        if (Program.OfficeDataFullVersion.Major == 16) {
             channelBox.SelectedIndex = 1;
         } else {
             channelBox.Enabled = false;
-            removeMsiBox.Checked = false;
             removeMsiBox.Enabled = false;
+            cdnFallbackBox.Enabled = false;
         }
 
         CreateOfficeAppBoxes();
@@ -67,25 +64,15 @@ internal sealed partial class MainForm : Form {
         populateComboBox(visioBox, ProductType.Visio);
         populateComboBox(projectBox, ProductType.Project);
 
+        officeLanguageBox.Text = CultureInfo.CurrentUICulture.Name.ToLowerInvariant();
+        visioLanguageBox.Text = CultureInfo.CurrentUICulture.Name.ToLowerInvariant();
+        projectLanguageBox.Text = CultureInfo.CurrentUICulture.Name.ToLowerInvariant();
+
         static void populateComboBox(ComboBox comboBox, ProductType productType) {
             foreach (var product in Product.Products) {
-                if (product.ProductType != productType) {
-                    continue;
+                if (product.ProductType == productType && product.IsSupported(Program.OfficeDataFullVersion, Environment.OSVersion.Version.Major)) {
+                    comboBox.Items.Add(product);
                 }
-
-                if (Program.OfficeDataMajorVersion == 15 && product.Name15 is null) {
-                    continue;
-                }
-
-                if (Program.OfficeDataMajorVersion == 16 && product.Name16 is null) {
-                    continue;
-                }
-
-                if (Environment.OSVersion.Version.Major < 10 && product.RequiresNT10) {
-                    continue;
-                }
-
-                comboBox.Items.Add(product);
             }
 
             if (comboBox.Items.Count > 0) {
@@ -94,20 +81,35 @@ internal sealed partial class MainForm : Form {
         }
     }
 
-    internal Apps SelectedOfficeApps { get; private set; }
+    private Apps SelectedOfficeApps { get; set; }
 
     private Apps AvailableOfficeApps => officeBox.SelectedItem is Product product ? product.Apps : Apps.None;
 
     protected override void OnFormClosing(FormClosingEventArgs e) {
         base.OnFormClosing(e);
 
-        e.Cancel = !button2.Enabled;
+        e.Cancel |= backgroundWorker1.IsBusy;
+    }
+
+    private static int RunSetup(string path) {
+        ProcessStartInfo psi = new() {
+            FileName = Path.Combine(Program.SourcePath, "setup.exe"),
+            Arguments = $"/configure \"{path}\"",
+            CreateNoWindow = true,
+            UseShellExecute = false
+        };
+
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException(Strings.SetupNotStarted);
+
+        process.WaitForExit();
+
+        return process.ExitCode;
     }
 
     private void CreateOfficeAppBoxes() {
         officeAppsPanel.SuspendLayout();
 
-        foreach (var app in OfficeAppOrder) {
+        foreach (var app in OfficeApps.Order) {
             CheckBox box = new() {
                 Anchor = AnchorStyles.Left,
                 AutoSize = true,
@@ -188,169 +190,62 @@ internal sealed partial class MainForm : Form {
             _ => CheckState.Indeterminate
         };
 
-        officeAppCount.Text = $"{count} / {total}개 선택";
+        officeAppCount.Text = string.Format(CultureInfo.CurrentCulture, Strings.SelectedAppCount, count, total);
     }
 
     private string? ValidateSelection() {
+        if (bitBox.SelectedIndex < 0) {
+            return Strings.MissingArchitecture;
+        }
+
         if (SelectedOfficeApps == Apps.None) {
-            return "설치할 오피스 앱을 하나 이상 선택하세요.";
+            return Strings.NoAppsSelected;
         }
 
-        if (!officeKorBox.Checked && !officeEngBox.Checked) {
-            return "오피스 설치 언어를 하나 이상 선택하세요.";
+        if (string.IsNullOrEmpty(officeLanguageBox.Text) || officeLanguageBox.Text.Trim().Length == 0) {
+            return Strings.NoOfficeLanguage;
         }
 
-        if (visioCheckBox.Checked && !visioKorBox.Checked && !visioEngBox.Checked) {
-            return "비지오 설치 언어를 하나 이상 선택하세요.";
+        if (visioCheckBox.Checked && (string.IsNullOrEmpty(visioLanguageBox.Text) || visioLanguageBox.Text.Trim().Length == 0)) {
+            return Strings.NoVisioLanguage;
         }
 
-        if (projectCheckBox.Checked && !projectKorBox.Checked && !projectEngBox.Checked) {
-            return "프로젝트 설치 언어를 하나 이상 선택하세요.";
+        if (projectCheckBox.Checked && (string.IsNullOrEmpty(projectLanguageBox.Text) || projectLanguageBox.Text.Trim().Length == 0)) {
+            return Strings.NoProjectLanguage;
         }
 
         return null;
     }
 
-    private string BuildConfiguration() {
-        StringBuilder sb = new(1000);
+    private OfficeConfiguration ReadConfiguration() {
+        var bitness = bitBox.SelectedIndex == 1 ? 64 : 32;
+        var office = readProduct(officeBox, officeLanguageBox);
 
-        XmlWriterSettings xcs = new() {
-            Indent = true,
-            OmitXmlDeclaration = true,
+        return new(Program.SourcePath, Program.OfficeDataFullVersion, bitness, office) {
+            Channel = channelBox.SelectedIndex switch {
+                0 => "Current",
+                1 => "MonthlyEnterprise",
+                2 => "SemiAnnual",
+                _ => string.Empty
+            },
+            ExcludedApps = AvailableOfficeApps & ~SelectedOfficeApps,
+            Visio = visioCheckBox.Checked ? readProduct(visioBox, visioLanguageBox) : null,
+            Project = projectCheckBox.Checked ? readProduct(projectBox, projectLanguageBox) : null,
+            AllowCdnFallback = cdnFallbackBox.Checked,
+            AcceptEula = eulaBox.Checked,
+            RemoveMsi = removeMsiBox.Checked,
+            EnableUpdates = updateBox.Checked
         };
 
-        using (var writer = XmlWriter.Create(sb, xcs)) {
-            writer.WriteStartElement("Configuration");
+        static ProductSelection readProduct(ComboBox box, TextBox languages) => new((Product)box.SelectedItem, languages.Text);
+    }
 
-            writer.WriteStartElement("Add");
-            writer.WriteAttributeString("OfficeClientEdition", bitBox.SelectedIndex == 1 ? "64" : "32");
-
-            if (Program.OfficeDataMajorVersion == 16) {
-                writer.WriteAttributeString("Channel", channelBox.SelectedIndex switch {
-                    0 => "Current",
-                    1 => "MonthlyEnterprise",
-                    2 => "SemiAnnual",
-                    _ => string.Empty
-                });
-            }
-
-            writer.WriteAttributeString("Version", Program.OfficeDataFullVersion.ToString());
-            writer.WriteAttributeString("SourcePath", Program.SourcePath);
-
-            writer.WriteStartElement("Product");
-            writer.WriteAttributeString("ID", ((Product)officeBox.Items[officeBox.SelectedIndex]).Sku);
-
-            if (officeKorBox.Checked) {
-                writer.WriteStartElement("Language");
-                writer.WriteAttributeString("ID", "ko-kr");
-                writer.WriteEndElement();
-            }
-
-            if (officeEngBox.Checked) {
-                writer.WriteStartElement("Language");
-                writer.WriteAttributeString("ID", "en-us");
-                writer.WriteEndElement();
-            }
-
-            var excludedApps = AvailableOfficeApps & ~SelectedOfficeApps;
-
-            foreach (var app in OfficeAppOrder) {
-                if (!excludedApps.HasFlagFast(app)) {
-                    continue;
-                }
-
-                writer.WriteStartElement("ExcludeApp");
-                writer.WriteAttributeString("ID", app.ToStringFast());
-                writer.WriteEndElement();
-            }
-
-            if (Program.OfficeDataMajorVersion == 16) {
-                foreach (var app in (string[])["OneDrive", "OutlookForWindows", "Teams"]) {
-                    writer.WriteStartElement("ExcludeApp");
-                    writer.WriteAttributeString("ID", app);
-                    writer.WriteEndElement();
-                }
-            }
-
-            writer.WriteEndElement();
-
-            if (visioCheckBox.Checked) {
-                writer.WriteStartElement("Product");
-                writer.WriteAttributeString("ID", ((Product)visioBox.Items[visioBox.SelectedIndex]).Sku);
-
-                if (visioKorBox.Checked) {
-                    writer.WriteStartElement("Language");
-                    writer.WriteAttributeString("ID", "ko-kr");
-                    writer.WriteEndElement();
-                }
-
-                if (visioEngBox.Checked) {
-                    writer.WriteStartElement("Language");
-                    writer.WriteAttributeString("ID", "en-us");
-                    writer.WriteEndElement();
-                }
-
-                writer.WriteEndElement();
-            }
-
-            if (projectCheckBox.Checked) {
-                writer.WriteStartElement("Product");
-                writer.WriteAttributeString("ID", ((Product)projectBox.Items[projectBox.SelectedIndex]).Sku);
-
-                if (projectKorBox.Checked) {
-                    writer.WriteStartElement("Language");
-                    writer.WriteAttributeString("ID", "ko-kr");
-                    writer.WriteEndElement();
-                }
-
-                if (projectEngBox.Checked) {
-                    writer.WriteStartElement("Language");
-                    writer.WriteAttributeString("ID", "en-us");
-                    writer.WriteEndElement();
-                }
-
-                writer.WriteEndElement();
-            }
-
-            writer.WriteEndElement();
-
-            writer.WriteStartElement("Display");
-            writer.WriteAttributeString("Level", "FULL");
-
-            if (eulaBox.Checked) {
-                writer.WriteAttributeString("AcceptEULA", "TRUE");
-            }
-
-            writer.WriteEndElement();
-
-            if (Program.OfficeDataMajorVersion == 16) {
-                if (removeMsiBox.Checked) {
-                    writer.WriteStartElement("RemoveMSI");
-                    writer.WriteEndElement();
-                }
-
-                writer.WriteStartElement("Property");
-                writer.WriteAttributeString("Name", "PinIconsToTaskbar");
-                writer.WriteAttributeString("Value", "FALSE");
-                writer.WriteEndElement();
-            }
-
-            if (!updateBox.Checked) {
-                writer.WriteStartElement("Updates");
-                writer.WriteAttributeString("Enabled", "FALSE");
-                writer.WriteEndElement();
-            }
-
-            writer.WriteEndElement();
-
-            writer.Flush();
-        }
-
-        var filepath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-
-        File.WriteAllBytes(filepath, new UTF8Encoding(false).GetBytes(sb.ToString()));
-
-        return filepath;
+    private void SetInstalling(bool installing) {
+        groupBox1.Enabled = !installing;
+        groupBox2.Enabled = !installing;
+        button1.Enabled = !installing;
+        button2.Enabled = !installing;
+        button3.Enabled = !installing;
     }
 
     private void button1_Click(object sender, EventArgs e) {
@@ -360,43 +255,110 @@ internal sealed partial class MainForm : Form {
             return;
         }
 
-        button1.Enabled = false;
-        button2.Enabled = false;
-        label3.Text = "설치가 진행 중입니다...";
+        try {
+            // Read the controls here. The worker owns the temporary file for its entire lifetime.
+            backgroundWorker1.RunWorkerAsync(ReadConfiguration().ToXmlBytes());
+        } catch (Exception ex) when (ex is ArgumentException or XmlException or InvalidOperationException) {
+            label3.Text = string.Format(CultureInfo.CurrentCulture, Strings.InstallStartFailed, ex.Message);
 
-        backgroundWorker1.RunWorkerAsync(BuildConfiguration());
+            return;
+        }
+
+        SetInstalling(true);
+        label3.Text = Strings.Installing;
     }
 
     private void button2_Click(object sender, EventArgs e) => Close();
 
-    private void visioCheckBox_CheckedChanged(object sender, EventArgs e)
-        => visioBox.Enabled = visioKorBox.Enabled = visioEngBox.Enabled = visioCheckBox.Checked;
+    private void button3_Click(object sender, EventArgs e) {
+        if (ValidateSelection() is { } error) {
+            label3.Text = error;
 
-    private void projectCheckBox_CheckedChanged(object sender, EventArgs e)
-        => projectBox.Enabled = projectKorBox.Enabled = projectEngBox.Enabled = projectCheckBox.Checked;
+            return;
+        }
+
+        if (saveFileDialog1.ShowDialog(this) == DialogResult.OK) {
+            SaveConfiguration(saveFileDialog1.FileName);
+        }
+    }
+
+    private void SaveConfiguration(string path) {
+        try {
+            File.WriteAllBytes(path, ReadConfiguration().ToXmlBytes());
+
+            label3.Text = Strings.XmlSaved;
+        } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException or ArgumentException
+                                         or NotSupportedException or XmlException or InvalidOperationException) {
+            label3.Text = string.Format(CultureInfo.CurrentCulture, Strings.XmlSaveFailed, ex.Message);
+        }
+    }
+
+    private void visioCheckBox_CheckedChanged(object sender, EventArgs e) {
+        visioBox.Enabled = visioCheckBox.Checked;
+        visioLanguageBox.Enabled = visioCheckBox.Checked;
+    }
+
+    private void projectCheckBox_CheckedChanged(object sender, EventArgs e) {
+        projectBox.Enabled = projectCheckBox.Checked;
+        projectLanguageBox.Enabled = projectCheckBox.Checked;
+    }
 
     private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e) {
-        var path = (string)e.Argument;
+        var configuration = (byte[])e.Argument;
+        var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        int exitCode;
+        string? cleanupWarning = null;
 
-        ProcessStartInfo psi = new() {
-            FileName = Path.Combine(Program.SourcePath, "setup.exe"),
-            Arguments = $"/configure \"{path}\"",
-            CreateNoWindow = true,
-            UseShellExecute = false
-        };
+        // Only clean up a file that this run created.
+        FileStream file = new(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
 
-        var process = Process.Start(psi)!;
+        try {
+            using (file) {
+                file.Write(configuration, 0, configuration.Length);
+            }
 
-        process.WaitForExit();
+            exitCode = RunSetup(path);
+        } finally {
+            try {
+                File.Delete(path);
+            } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException) {
+                // A cleanup failure must not replace the setup exception or its exit code.
+                cleanupWarning = string.Format(CultureInfo.CurrentCulture, Strings.TempXmlDeleteFailed, path, ex.Message);
 
-        odtExitCode = process.ExitCode;
+                Trace.TraceWarning(cleanupWarning);
+            }
+        }
 
-        File.Delete(path);
+        e.Result = new SetupResult(exitCode, cleanupWarning);
     }
 
     private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e) {
-        button1.Enabled = true;
-        button2.Enabled = true;
-        label3.Text = $"setup.exe가 종료되었으며 코드는 \"{odtExitCode}\" 입니다.";
+        SetInstalling(false);
+
+        if (e.Error is { } error) {
+            label3.Text = error switch {
+                Win32Exception => string.Format(CultureInfo.CurrentCulture, Strings.SetupFailed, error.Message),
+                IOException or UnauthorizedAccessException or SecurityException => string.Format(CultureInfo.CurrentCulture,
+                    Strings.TempXmlCreateFailed, error.Message),
+                _ => string.Format(CultureInfo.CurrentCulture, Strings.InstallationFailed, error.Message)
+            };
+
+            return;
+        }
+
+        if (e.Cancelled) {
+            label3.Text = Strings.InstallationCancelled;
+
+            return;
+        }
+
+        var result = (SetupResult)e.Result;
+        label3.Text = string.Format(CultureInfo.CurrentCulture, Strings.SetupExited, result.ExitCode);
+
+        if (result.CleanupWarning is not null) {
+            label3.Text += " " + result.CleanupWarning;
+        }
     }
+
+    private readonly record struct SetupResult(int ExitCode, string? CleanupWarning);
 }

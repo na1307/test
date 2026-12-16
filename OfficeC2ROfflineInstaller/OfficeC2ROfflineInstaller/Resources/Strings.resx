@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SourceNotFound" xml:space="preserve">
+    <value>Could not find the Office installation files.</value>
+  </data>
+  <data name="UnknownSourceVersion" xml:space="preserve">
+    <value>Could not determine the version of the Office installation files.</value>
+  </data>
+  <data name="SourceVersion" xml:space="preserve">
+    <value>Source version: {0}</value>
+  </data>
+  <data name="OfficeAlreadyInstalled" xml:space="preserve">
+    <value>Uninstall Office before switching between 32-bit and 64-bit versions.</value>
+  </data>
+  <data name="Windows32BitOnly" xml:space="preserve">
+    <value>32-bit Windows supports only 32-bit Office.</value>
+  </data>
+  <data name="NewerClickToRunInstalled" xml:space="preserve">
+    <value>Office 2016 or later (Click-to-Run) is already installed. Office 2013 cannot be installed.</value>
+  </data>
+  <data name="OlderSourceVersion" xml:space="preserve">
+    <value>The installation files are older than the installed version of Office.</value>
+  </data>
+  <data name="ArchitectureConflict" xml:space="preserve">
+    <value>Both 32-bit and 64-bit Office were detected. Installation cannot continue.</value>
+  </data>
+  <data name="OneDriveForBusiness" xml:space="preserve">
+    <value>OneDrive for Business</value>
+  </data>
+  <data name="SkypeForBusiness" xml:space="preserve">
+    <value>Skype for Business</value>
+  </data>
+  <data name="SharePointDesigner" xml:space="preserve">
+    <value>SharePoint Designer</value>
+  </data>
+  <data name="SelectedAppCount" xml:space="preserve">
+    <value>{0} of {1} selected</value>
+  </data>
+  <data name="MissingArchitecture" xml:space="preserve">
+    <value>Cannot determine which Office architecture to install.</value>
+  </data>
+  <data name="NoAppsSelected" xml:space="preserve">
+    <value>Select at least one Office app to install.</value>
+  </data>
+  <data name="NoOfficeLanguage" xml:space="preserve">
+    <value>Enter at least one language code for Office.</value>
+  </data>
+  <data name="NoVisioLanguage" xml:space="preserve">
+    <value>Enter at least one language code for Visio.</value>
+  </data>
+  <data name="NoProjectLanguage" xml:space="preserve">
+    <value>Enter at least one language code for Project.</value>
+  </data>
+  <data name="SetupNotStarted" xml:space="preserve">
+    <value>Could not start setup.exe.</value>
+  </data>
+  <data name="InstallStartFailed" xml:space="preserve">
+    <value>Could not start the installation. {0}</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>Installing Office…</value>
+  </data>
+  <data name="XmlSaved" xml:space="preserve">
+    <value>XML file saved.</value>
+  </data>
+  <data name="XmlSaveFailed" xml:space="preserve">
+    <value>Could not save the XML file. {0}</value>
+  </data>
+  <data name="TempXmlDeleteFailed" xml:space="preserve">
+    <value>Could not delete the temporary XML file {0}. {1}</value>
+  </data>
+  <data name="SetupFailed" xml:space="preserve">
+    <value>Could not run setup.exe. {0}</value>
+  </data>
+  <data name="TempXmlCreateFailed" xml:space="preserve">
+    <value>Could not create the temporary XML file. {0}</value>
+  </data>
+  <data name="InstallationFailed" xml:space="preserve">
+    <value>Installation failed. {0}</value>
+  </data>
+  <data name="InstallationCancelled" xml:space="preserve">
+    <value>Installation canceled.</value>
+  </data>
+  <data name="SetupExited" xml:space="preserve">
+    <value>setup.exe exited with code {0}.</value>
+  </data>
+</root>

@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>기본 정보</value>
+  </data>
+  <data name="cdnFallbackBox.Text" xml:space="preserve">
+    <value>설치 파일에 없는 언어 다운로드 허용</value>
+  </data>
+  <data name="removeMsiBox.Text" xml:space="preserve">
+    <value>기존 MSI 오피스 제거</value>
+  </data>
+  <data name="eulaBox.Text" xml:space="preserve">
+    <value>EULA 동의</value>
+  </data>
+  <data name="channelBox.Items" xml:space="preserve">
+    <value>현재</value>
+  </data>
+  <data name="channelBox.Items1" xml:space="preserve">
+    <value>월간 엔터프라이즈</value>
+  </data>
+  <data name="channelBox.Items2" xml:space="preserve">
+    <value>반기 엔터프라이즈</value>
+  </data>
+  <data name="label4.Text" xml:space="preserve">
+    <value>채널:</value>
+  </data>
+  <data name="updateBox.Text" xml:space="preserve">
+    <value>업데이트 활성화</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>비트:</value>
+  </data>
+  <data name="bitBox.Items" xml:space="preserve">
+    <value>32비트</value>
+  </data>
+  <data name="bitBox.Items1" xml:space="preserve">
+    <value>64비트</value>
+  </data>
+  <data name="button1.Text" xml:space="preserve">
+    <value>시작!</value>
+  </data>
+  <data name="button2.Text" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="groupBox2.Text" xml:space="preserve">
+    <value>제품 선택</value>
+  </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>언어(공백으로 구분):</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>제품:</value>
+  </data>
+  <data name="projectCheckBox.Text" xml:space="preserve">
+    <value>프로젝트</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>언어(공백으로 구분):</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>제품:</value>
+  </data>
+  <data name="visioCheckBox.Text" xml:space="preserve">
+    <value>비지오</value>
+  </data>
+  <data name="groupBox3.Text" xml:space="preserve">
+    <value>오피스</value>
+  </data>
+  <data name="label8.Text" xml:space="preserve">
+    <value>언어(공백으로 구분):</value>
+  </data>
+  <data name="selectAllOfficeApps.Text" xml:space="preserve">
+    <value>전체 선택</value>
+  </data>
+  <data name="officeAppsPanel.AccessibleName" xml:space="preserve">
+    <value>설치할 앱</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>제품:</value>
+  </data>
+  <data name="button3.Text" xml:space="preserve">
+    <value>XML 저장</value>
+  </data>
+  <data name="saveFileDialog1.Filter" xml:space="preserve">
+    <value>XML 파일 (*.xml)|*.xml</value>
+  </data>
+  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>206, 22</value>
+  </data>
+  <data name="bitBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>247, 19</value>
+  </data>
+  <data name="bitBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 20</value>
+  </data>
+  <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>403, 22</value>
+  </data>
+  <data name="channelBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>444, 19</value>
+  </data>
+  <data name="channelBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>150, 20</value>
+  </data>
+  <data name="eulaBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>363, 50</value>
+  </data>
+  <data name="removeMsiBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>452, 50</value>
+  </data>
+  <data name="officeBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 19</value>
+  </data>
+  <data name="officeBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>535, 20</value>
+  </data>
+  <data name="officeLanguageBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 42</value>
+  </data>
+  <data name="officeLanguageBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>447, 21</value>
+  </data>
+  <data name="visioBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 19</value>
+  </data>
+  <data name="visioBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>535, 20</value>
+  </data>
+  <data name="visioLanguageBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 42</value>
+  </data>
+  <data name="visioLanguageBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>447, 21</value>
+  </data>
+  <data name="projectBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 19</value>
+  </data>
+  <data name="projectBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>535, 20</value>
+  </data>
+  <data name="projectLanguageBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 42</value>
+  </data>
+  <data name="projectLanguageBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>447, 21</value>
+  </data>
+  <data name="label3.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Gulim, 9pt, style=Bold</value>
+  </data>
+  <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Gulim, 9pt</value>
+  </data>
+</root>
