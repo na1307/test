@@ -76,10 +76,7 @@ internal sealed class OfficeConfiguration(string sourcePath, Version version, in
 
         if (version.Major == 16) {
             writer.WriteAttributeString("Channel", Channel);
-
-            if (AllowCdnFallback) {
-                writer.WriteAttributeString("AllowCdnFallback", "True");
-            }
+            writer.WriteAttributeString("AllowCdnFallback", AllowCdnFallback.ToString());
         }
 
         writer.WriteAttributeString("Version", version.ToString());
@@ -124,11 +121,7 @@ internal sealed class OfficeConfiguration(string sourcePath, Version version, in
     private void WriteOptions(XmlWriter writer) {
         writer.WriteStartElement("Display");
         writer.WriteAttributeString("Level", "FULL");
-
-        if (AcceptEula) {
-            writer.WriteAttributeString("AcceptEULA", "TRUE");
-        }
-
+        writer.WriteAttributeString("AcceptEULA", AcceptEula.ToString().ToUpperInvariant());
         writer.WriteEndElement();
 
         if (version.Major == 16) {
@@ -143,10 +136,8 @@ internal sealed class OfficeConfiguration(string sourcePath, Version version, in
             writer.WriteEndElement();
         }
 
-        if (!EnableUpdates) {
-            writer.WriteStartElement("Updates");
-            writer.WriteAttributeString("Enabled", "FALSE");
-            writer.WriteEndElement();
-        }
+        writer.WriteStartElement("Updates");
+        writer.WriteAttributeString("Enabled", EnableUpdates.ToString().ToUpperInvariant());
+        writer.WriteEndElement();
     }
 }
