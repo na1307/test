@@ -77,6 +77,35 @@ fn real_main() -> Result<(), String> {
     let autorun_json: AutorunJsonRoot = from_str(&json_string).map_err(|err| format!("from_str: {}", err))?;
     let arm = AutoRawMode::new();
 
+    unsafe {
+        let oh = GetStdHandle(STD_OUTPUT_HANDLE);
+        let mut buffer_info = CONSOLE_SCREEN_BUFFER_INFO::default();
+
+        if GetConsoleScreenBufferInfo(oh, &mut buffer_info) == 0 {
+            return Err(format!("GetConsoleScreenBufferInfo: {}", GetLastError()));
+        }
+
+        let coord = COORD {
+            X: buffer_info.dwSize.X,
+            Y: 35,
+        };
+
+        if SetConsoleScreenBufferSize(oh, coord) == 0 {
+            return Err(format!("SetConsoleScreenBufferSize: {}", GetLastError()));
+        }
+
+        let mut sr = SMALL_RECT {
+            Left: 0,
+            Top: 0,
+            Right: 79,
+            Bottom: 34
+        };
+
+        if SetConsoleWindowInfo(oh, 1, &sr) == 0 {
+            return Err(format!("SetConsoleWindowInfo: {}", GetLastError()));
+        }
+    }
+
     SetTitle(&autorun_json.title)
         .execute_winapi()
         .map_err(|err| format!("SetTitle: {}", err))?;
