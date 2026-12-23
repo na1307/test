@@ -101,9 +101,7 @@ fn real_main() -> Result<(), String> {
             Bottom: 34
         };
 
-        if SetConsoleWindowInfo(oh, 1, &sr) == 0 {
-            return Err(format!("SetConsoleWindowInfo: {}", GetLastError()));
-        }
+        SetConsoleWindowInfo(oh, 1, &sr);
     }
 
     SetTitle(&autorun_json.title)
